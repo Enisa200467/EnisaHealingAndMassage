@@ -87,9 +87,9 @@ export const BUSINESS_INFO: BusinessInfo = {
     wednesday: "12:00-21:00",
     thursday: "12:00-21:00",
     friday: "12:00-21:00",
-    saturday: "12:00-16:00",
+    saturday: "12:00-18:00",
     sunday: "Gesloten",
-    schemaFormat: ["Mo-Fr 12:00-21:00", "Sa 12:00-16:00"],
+    schemaFormat: ["Mo-Fr 12:00-21:00", "Sa 12:00-18:00"],
   },
 
   social: {
