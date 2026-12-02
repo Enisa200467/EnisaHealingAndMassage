@@ -22,8 +22,8 @@ items:
   - "Behandeling van nek en schouders"
   - "Zachte druk op marma-punten voor diepere werking"
   - "Narusten en integreren van de behandeling"
-image: /images/buddha.webp
-imageAlt: Ontspannende massage voor diepe rust in Amsterdam Noord
+image: /images/ontspanningsmassage-enisa.webp
+imageAlt: Enisa geeft een ontspannende hoofdmassage aan een cliënte in haar praktijk in Amsterdam Noord
 title: Wat kun je verwachten?
 ---
 Mijn hoofdmassage is een zachte, ontspannende behandeling van het gezicht, hoofd, nek en schouders in mijn praktijk in Amsterdam Noord. Door zachte druk op marma-punten in het hoofd, gezicht en nek komt het zenuwstelsel tot rust. De spanning neemt af, de spieren ontspannen zich en je hoofd voelt weer licht en helder aan. Deze behandeling is ideaal voor mensen die behoefte hebben aan mentale rust en diepe ontspanning.
