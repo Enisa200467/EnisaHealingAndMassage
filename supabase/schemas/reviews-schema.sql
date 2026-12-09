@@ -2,10 +2,11 @@
 CREATE TABLE IF NOT EXISTS reviews (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
-  email VARCHAR(255) NOT NULL,
+  email VARCHAR(255),
   treatment VARCHAR(100),
   rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
-  review TEXT NOT NULL CHECK (length(review) >= 10 AND length(review) <= 1000),
+  review TEXT,
+  source VARCHAR(20) NOT NULL DEFAULT 'website' CHECK (source IN ('website', 'treatwell')),
   status VARCHAR(20) DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,

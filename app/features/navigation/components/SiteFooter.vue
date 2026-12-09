@@ -230,7 +230,7 @@ const { data: footerReviewsData, pending: isLoading } = await useAsyncData(
   async () => {
     try {
       const [reviewsResponse, statsResponse] = await Promise.all([
-        $fetch<{ data: { reviews: Review[] } }>("/api/reviews?limit=4"),
+        $fetch<{ data: { reviews: Review[] } }>("/api/reviews?limit=4&withText=1"),
         $fetch<{ data: ReviewStats }>("/api/reviews/stats"),
       ]);
 
@@ -268,7 +268,7 @@ const displayReviews = computed(() => {
     id: review.id,
     author: review.name,
     score: review.rating,
-    text: truncateReviewText(review.review),
+    text: truncateReviewText(review.review ?? ""),
   }));
 });
 
