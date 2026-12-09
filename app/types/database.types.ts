@@ -99,39 +99,42 @@ export type Database = {
       reviews: {
         Row: {
           created_at: string
-          email: string
+          email: string | null
           id: string
           name: string
           rating: number
-          review: string
+          review: string | null
           reviewed_at: string | null
           reviewed_by: string | null
+          source: string
           status: string | null
           treatment: string | null
           updated_at: string
         }
         Insert: {
           created_at?: string
-          email: string
+          email?: string | null
           id?: string
           name: string
           rating: number
-          review: string
+          review?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          source?: string
           status?: string | null
           treatment?: string | null
           updated_at?: string
         }
         Update: {
           created_at?: string
-          email?: string
+          email?: string | null
           id?: string
           name?: string
           rating?: number
-          review?: string
+          review?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          source?: string
           status?: string | null
           treatment?: string | null
           updated_at?: string

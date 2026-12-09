@@ -25,10 +25,11 @@ const toggleExpanded = (reviewId: string) => {
 };
 
 // Check if review text should be truncated (more than ~3 lines at ~80 chars/line)
-const shouldTruncate = (text: string) => text.length > 240;
+const shouldTruncate = (text: string | null) => (text?.length ?? 0) > 240;
 
 // Get truncated text (approximately 3 lines)
-const getTruncatedText = (text: string) => {
+const getTruncatedText = (text: string | null) => {
+  if (!text) return '';
   if (text.length <= 240) return text;
   // Find the last space before 240 characters to avoid cutting words
   const truncateAt = text.lastIndexOf(' ', 240);
@@ -122,8 +123,18 @@ const loadingMessage = computed(() => {
               </div>
             </div>
 
-            <div v-if="review.treatment" class="text-right">
+            <div
+              v-if="review.treatment || review.source === 'treatwell'"
+              class="flex flex-col items-end gap-1"
+            >
               <span
+                v-if="review.source === 'treatwell'"
+                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700"
+              >
+                Via Treatwell
+              </span>
+              <span
+                v-if="review.treatment"
                 class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800"
               >
                 {{ review.treatment }}
@@ -132,7 +143,7 @@ const loadingMessage = computed(() => {
           </div>
 
           <!-- Review Content -->
-          <div class="prose prose-neutral max-w-none">
+          <div v-if="review.review" class="prose prose-neutral max-w-none">
             <p class="text-neutral-700 leading-relaxed whitespace-pre-line">
               <template v-if="shouldTruncate(review.review) && !isExpanded(review.id)">
                 {{ getTruncatedText(review.review) }}...

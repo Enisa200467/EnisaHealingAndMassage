@@ -414,7 +414,7 @@ onMounted(async () => {
                   <h3 class="font-semibold text-gray-900 dark:text-white">
                     {{ review.name }}
                   </h3>
-                  <p class="text-sm text-gray-600 dark:text-gray-400">
+                  <p v-if="review.email" class="text-sm text-gray-600 dark:text-gray-400">
                     {{ review.email }}
                   </p>
                   <p
@@ -492,7 +492,7 @@ onMounted(async () => {
               </div>
             </div>
 
-            <div class="mb-4">
+            <div v-if="review.review" class="mb-4">
               <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
                 "{{ review.review }}"
               </p>

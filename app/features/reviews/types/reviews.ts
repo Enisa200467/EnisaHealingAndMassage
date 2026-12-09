@@ -1,10 +1,11 @@
 export interface Review {
   id: string;
   name: string;
-  email: string;
+  email?: string | null;
   treatment?: string;
   rating: number;
-  review: string;
+  review: string | null;
+  source?: 'website' | 'treatwell';
   status: 'pending' | 'approved' | 'rejected';
   created_at: string;
   updated_at: string;

@@ -5,19 +5,25 @@ export default defineEventHandler(async (event) => {
   const page = parseInt(query.page as string) || 1;
   const limit = parseInt(query.limit as string) || 6;
   const offset = (page - 1) * limit;
+  // Footer and other teasers only want reviews that have text
+  const withText = query.withText === '1';
 
   try {
     // Get total count
-    const { count } = await supabase
+    let countQuery = supabase
       .from('reviews')
       .select('*', { count: 'exact', head: true })
       .eq('status', 'approved');
+    if (withText) countQuery = countQuery.not('review', 'is', null);
+    const { count } = await countQuery;
 
     // Get paginated reviews
-    const { data: reviews, error } = await supabase
+    let reviewsQuery = supabase
       .from('reviews')
-      .select('id, name, treatment, rating, review, created_at')
-      .eq('status', 'approved')
+      .select('id, name, treatment, rating, review, source, created_at')
+      .eq('status', 'approved');
+    if (withText) reviewsQuery = reviewsQuery.not('review', 'is', null);
+    const { data: reviews, error } = await reviewsQuery
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1);
 
